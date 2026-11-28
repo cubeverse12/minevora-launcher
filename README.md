@@ -56,3 +56,26 @@ Archiwum znajduje się w sekcji **Artifacts** powyższego uruchomienia pod nazw�
 Po uruchomieniu okna kliknięcie „Zaloguj przez Microsoft” wyświetla oficjalny adres Microsoft i jednorazowy kod. Po logowaniu program musi otrzymać potwierdzone uprawnienia Minecraft Java i profil gracza; bez nich nie przedstawia konta jako gotowego do gry. Kod urządzenia nie omija zabezpieczeń konta ani wymagań rodzinnych.
 
 **Ograniczenia:** nie potwierdzono logowania na rzeczywistym koncie Microsoft, uprawnień app registration, uruchomienia gry w Windows ani pobierania modów z internetu w GUI. Wykonane testy to testy offline oraz kompilacja, analiza struktury i budowanie ZIP w CI.
+
+
+## Katalog serwerów MINEVORA — adapter do strony RC32 (28.11.2026)
+
+Zgłoszenia zatwierdzone przez moderatorów publikowane są w publicznym pliku
+[`v4/data/servers.json`](https://github.com/cubeverse12/cubeverse/blob/main/v4/data/servers.json)
+repozytorium strony. Nowy moduł [`tools/minevora_community_catalog.py`](tools/minevora_community_catalog.py)
+pobiera te dane przez HTTPS, odrzuca niepoprawne lub lokalne adresy i przygotowuje
+rekordy `name`, `host`, `tags`, `status`, `players` gotowe do przekazania
+do kontrolera listy serwerów. Status oraz liczba graczy dla wpisu społeczności są
+początkowo **nieznane**, a nie sztucznie ustawiane na online.
+
+Można sprawdzić moduł bez GUI:
+```powershell
+python -m unittest discover -s tests -p 'test_minevora_community_catalog.py' -v
+python tools/minevora_community_catalog.py
+```
+
+**Uwaga:** to niezależny, read-only adapter, **nie** działająca integracja zakładki
+„Serwery” we współczesnym GUI RC32. Aktualny kod RC32 HF30 wymaga oddzielnego
+powiązania sygnałów Qt, wątku sieciowego, kategorii, lokalnych ulubionych i
+bezpiecznego cache. Publiczny katalog pochodzący z zewnętrznego API
+minecraft-java-servers.com jest na stronie oddzielony od społeczności MINEVORA.
